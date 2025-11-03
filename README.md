@@ -2,6 +2,11 @@
 # MovieMatrix (Movie Recommendation System)
 This project demonstrates a Movie Recommendation System that utilizes content-based filtering to suggest movies similar to a user’s selected film. It analyzes key movie features such as genres, cast, crew, keywords, and overview to compute similarity using cosine similarity. The system fetches movie details and posters dynamically from the TMDB API, ensuring an interactive and visually appealing user experience. By leveraging machine learning and API integration, this project provides personalized movie recommendations, helping users easily discover movies aligned with their interests.
 
+## Home Page
+
+![App Screenshot](./frontend/public/home_page.png)
+![App Screenshot](./frontend/public/recomended_movie.png)
+
 ### Project Workflow
 
 ```bash
@@ -102,7 +107,42 @@ User Action: Selects "Avatar" and clicks Recommend
 
 
 
-## Home Page
+##  Run Application using Docker 
+- ***steps 1:*** Create a file ***docker-compose.yml*** and paste bellow code.
+        
+ ```bash
+services:
+  backend:
+    image: kishankrishna1004/moviematrix-backend:latest
+    ports:
+      - "5000:5000"
+    networks:
+      - app-network
 
-![App Screenshot](./frontend/public/home_page.png)
-![App Screenshot](./frontend/public/recomended_movie.png)
+  frontend:
+    image: kishankrishna1004/moviematrix-frontend:latest
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+```
+- ***steps 2:***  Run in terminal 
+```bash
+docker-compose up -d
+```
+- ***steps 3:***. Open your browser and visit:
+```bash
+Frontend:      http://localhost
+Backend API:   http://localhost:5000
+```
+-  ***steps 4:*** Stop the application:
+```bash
+docker-compose down
+```

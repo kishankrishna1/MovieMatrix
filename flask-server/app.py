@@ -151,39 +151,7 @@ def internal_error(e):
     return jsonify({"error": "Internal server error"}), 500
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=False)
 
 
-
-
-
-
-
-
-
-
-
-
-# ----------------------------------------------------------------------------------
-# from flask import Flask, jsonify
-# from flask_cors import CORS
-
-
-# app  = Flask(__name__)
-# cors = CORS(app, origins="*")
-
-
-# @app.route('/')
-# def hello_world():  
-#     return 'Hello, World!'
-
-# @app.route("/api/users", methods=['GET'])
-# def users():
-#     return jsonify(
-#             { "users": ["Alice", "Bob", "Charlie", "Kishan", "Deepak"]  } 
-#         )
-
-# if __name__ == '__main__':
-#     # app.run(debug=True, port=8080)
-#     app.run(host='127.0.0.1', port=8080, debug=True)
 
