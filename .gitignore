@@ -1,0 +1,66 @@
+# ==========================
+# React Frontend
+# ==========================
+frontend/node_modules/
+frontend/build/
+frontend/dist/
+frontend/.env
+frontend/.DS_Store
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/.vscode/
+frontend/.idea/
+
+# ==========================
+# Flask Backend
+# ==========================
+flask-server/venv/
+flask-server/__pycache__/
+flask-server/model/__pycache__/
+flask-server/*.pyc
+flask-server/*.pyo
+flask-server/*.pyd
+flask-server/*.db
+flask-server/instance/
+flask-server/.DS_Store
+flask-server/.env
+flask-server/*.log
+
+# ML model artifacts (Pickle, etc.)
+flask-server/model/*.pkl
+flask-server/model/*.h5
+flask-server/model/*.joblib
+
+# ==========================
+# Python / Jupyter caches
+# ==========================
+*.ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.cache/
+*.mypy_cache/
+*.pytest_cache/
+*.egg-info/
+*.coverage
+
+# ==========================
+# OS / Editor / Misc
+# ==========================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ==========================
+# Optional large data files
+# (keep only if you don't want to push CSVs)
+# ==========================
+# *.csv
+
+# ==========================
+# Environment files
+# ==========================
+.env

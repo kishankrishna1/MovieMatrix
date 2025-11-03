@@ -1,0 +1,37 @@
+steps 
+
+1. create flask-server
+
+2. creat / install react app using vite
+
+3. split terminal for front-end & backed => change directory
+
+4. activate virtual enviroment for flask-server
+    (terminal)  i.  python3 -m venv venv
+                ii. venv\scripts\activate
+
+5. (flask-server) (terminal) pip install flask
+
+6. (flask-server) setup server/backend code
+
+7. (flask-server) run in terminal(Powershell) to start server 
+        $env:FLASK_APP = "server.py"
+        $env:FLASK_ENV = "development"
+        flask run    or     flask run --host=127.0.0.1 --port=8080
+
+        -------(different on cmd)-------
+
+        set FLASK_APP=server.py
+        set FLASK_ENV=development
+        flask run --host=127.0.0.1 --port=8080
+
+
+8. (flask-server) connect using flask-CORS
+        (terminal)  pip install flask-cors
+        (server.py)  do setup
+        
+9. (front-end)  
+        (terminal)  npm i axios
+        (terminal)  npm run dev
+
+10. start both front end & backend
