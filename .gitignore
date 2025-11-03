@@ -27,11 +27,6 @@ flask-server/.DS_Store
 flask-server/.env
 flask-server/*.log
 
-# ML model artifacts (Pickle, etc.)
-flask-server/model/*.pkl
-flask-server/model/*.h5
-flask-server/model/*.joblib
-
 # ==========================
 # Python / Jupyter caches
 # ==========================
