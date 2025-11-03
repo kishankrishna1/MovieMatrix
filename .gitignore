@@ -62,3 +62,4 @@ Thumbs.db
 # Environment files
 # ==========================
 .env
+flask-server/model/
