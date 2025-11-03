@@ -63,3 +63,4 @@ Thumbs.db
 # ==========================
 .env
 flask-server/model/
+flask-server/model/
