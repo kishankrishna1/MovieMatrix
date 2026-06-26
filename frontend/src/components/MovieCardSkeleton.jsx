@@ -1,8 +1,9 @@
-import Skeleton from 'react-loading-skeleton';
+import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
+import 'react-loading-skeleton/dist/skeleton.css';
 
 const MovieCardSkeleton = ({ count = 1 }) => {
   return (
-    <>
+    <SkeletonTheme baseColor="#1e293b" highlightColor="#334155">
       {Array(count)
         .fill(0)
         .map((_, index) => (
@@ -15,7 +16,7 @@ const MovieCardSkeleton = ({ count = 1 }) => {
             </div>
           </div>
         ))}
-    </>
+    </SkeletonTheme>
   );
 };
 

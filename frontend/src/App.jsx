@@ -20,17 +20,28 @@ function App() {
   }, []);
 
   const loadMovies = async () => {
-    try {
-      setMoviesLoading(true);
-      const data = await movieAPI.getMovies();
-      setMovies(data.movies || []);
-      setError(null);
-    } catch (err) {
-      setError('Failed to load movies. Please check if the backend is running.');
-      console.error('Error loading movies:', err);
-    } finally {
-      setMoviesLoading(false);
+    setMoviesLoading(true);
+    let attempts = 0;
+    const maxAttempts = 5;
+    
+    while (attempts < maxAttempts) {
+      try {
+        const data = await movieAPI.getMovies();
+        setMovies(data.movies || []);
+        setError(null);
+        break; // Success, exit loop
+      } catch (err) {
+        attempts++;
+        if (attempts >= maxAttempts) {
+          setError('Failed to load movies. Please check if the backend is running.');
+          console.error('Error loading movies:', err);
+        } else {
+          // Wait 2 seconds before retrying
+          await new Promise(resolve => setTimeout(resolve, 2000));
+        }
+      }
     }
+    setMoviesLoading(false);
   };
 
   const handleGetRecommendations = async () => {
